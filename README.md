@@ -1,56 +1,74 @@
-# Welcome to your Expo app 👋
+# 🌦️ Cek Cuaca
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+![Expo SDK 58](https://img.shields.io/badge/Expo-SDK%2058-000020?logo=expo)
+![React Native](https://img.shields.io/badge/React%20Native-mobile-61DAFB?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-typed-3178C6?logo=typescript)
+![Open-Meteo](https://img.shields.io/badge/API-Open--Meteo-0284c7)
 
-## Get started
+Aplikasi cuaca mobile yang membantu kamu melihat kondisi cuaca terkini berdasarkan nama kota. Saat pertama dibuka, aplikasi langsung menampilkan cuaca Bandung. Cari kota lain kapan saja tanpa perlu memulai ulang aplikasi.
 
-1. Install dependencies
+## ✨ Fitur
 
-   ```bash
-   npm install
-   ```
+- Cuaca Bandung ditampilkan otomatis saat aplikasi dibuka.
+- Cari cuaca berdasarkan nama kota, termasuk nama yang mengandung spasi.
+- Informasi nama kota, negara, suhu dalam °C, dan kecepatan angin dalam km/jam.
+- Deskripsi cuaca dan ikon berdasarkan kode kondisi WMO.
+- Indikator loading serta pesan untuk kota yang tidak ditemukan atau masalah koneksi.
+- Antarmuka responsif dengan tampilan gelap.
 
-2. Start the app
+## 🧰 Teknologi
 
-   ```bash
-   npx expo start
-   ```
+- [React Native](https://reactnative.dev/) dan [Expo](https://expo.dev/)
+- TypeScript
+- [Expo Router](https://docs.expo.dev/router/introduction/)
+- [Ionicons](https://icons.expo.fyi/Index) melalui `@expo/vector-icons`
+- [Open-Meteo](https://open-meteo.com/) — API gratis tanpa API key
 
-In the output, you'll find options to open the app in a
+## 🚀 Menjalankan aplikasi
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Pastikan Node.js dan npm sudah terpasang, lalu jalankan:
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Setelah Metro Bundler berjalan:
 
-### Other setup steps
+1. Pasang **Expo Go** di perangkat Android atau iOS.
+2. Pastikan komputer dan ponsel berada di jaringan yang sama.
+3. Pindai QR code yang ditampilkan di terminal untuk membuka aplikasi.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Kamu juga dapat menekan `a` untuk Android emulator atau `i` untuk iOS Simulator dari terminal Expo.
 
-## Learn more
+## 🔎 Menguji fitur
 
-To learn more about developing your project with Expo, look at the following resources:
+1. Buka aplikasi dan pastikan cuaca Bandung dimuat otomatis.
+2. Masukkan nama kota, misalnya `Jakarta` atau `New York`.
+3. Tekan tombol cari atau tombol Enter/Search pada keyboard.
+4. Coba masukkan nama kota yang tidak tersedia untuk melihat pesan error.
+5. Untuk memeriksa error koneksi, nonaktifkan koneksi internet lalu lakukan pencarian.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 🗂️ Struktur utama
 
-## Join the community
+```text
+src/
+├── app/
+│   ├── _layout.tsx       # Layout dan navigasi Expo Router
+│   └── index.tsx         # Halaman utama Cek Cuaca
+└── services/
+    └── weatherApi.ts     # Geocoding dan pengambilan data cuaca
+```
 
-Join our community of developers creating universal apps.
+## 🌐 Sumber data cuaca
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Aplikasi memakai dua endpoint Open-Meteo:
+
+- **Geocoding:** mencari koordinat kota berdasarkan nama.
+- **Forecast:** mengambil cuaca terkini berdasarkan latitude dan longitude.
+
+Kode cuaca WMO dipetakan ke kondisi cerah, berawan, berkabut, hujan, salju, dan badai petir. Respons API diproses di `src/services/weatherApi.ts`, terpisah dari komponen tampilan.
+
+## 📄 Lisensi
+
+Lihat file [LICENSE](./LICENSE) untuk informasi lisensi proyek.
